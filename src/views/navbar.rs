@@ -31,6 +31,7 @@ pub fn Navbar() -> Element {
         }
     };
     let mut open = use_signal(|| false);
+    let mut mobile_open = use_signal(|| false);
     
     rsx! {
         div {
@@ -44,6 +45,7 @@ pub fn Navbar() -> Element {
                     Link {
                         to: Route::Home {},
                         class: "brand-logo",
+                        onclick: move |_| mobile_open.set(false),
                         span { class: "brand-avatar",
                             "BC"
                         }
@@ -52,8 +54,8 @@ pub fn Navbar() -> Element {
                         }
                     }
 
-                    // Main Nav Links + Theme & Language Settings Popover
-                    div { class: "nav-links",
+                    // Main Nav Links + Theme & Language Settings Popover (Desktop)
+                    div { class: "nav-links desktop-nav-links",
                         Link {
                             to: Route::Home {},
                             class: link_class(matches!(current_route, Route::Home {})),
@@ -90,7 +92,7 @@ pub fn Navbar() -> Element {
                                             ));
                                         },
                                         span { "Thème" }
-                                        span { class: "tag-pill", if theme().is_dark() { "Dark 🌙" } else { "Light ☀️" } }
+                                        span { class: "tag-pill", if theme().is_dark() { "Dark" } else { "Light" } }
                                     }
 
                                     // Language Toggle Switcher Button
@@ -105,9 +107,133 @@ pub fn Navbar() -> Element {
                                             ));
                                         },
                                         span { "Langue" }
-                                        span { class: "tag-pill", if lang() == Language::Fr { "FR 🇫🇷" } else { "EN 🇬🇧" } }
+                                        span { class: "tag-pill", if lang() == Language::Fr { "FR" } else { "EN" } }
                                     }
                                 }
+                            }
+                        }
+                    }
+
+                    // Mobile Actions (visible only on mobile)
+                    div { class: "mobile-nav-actions",
+                        button {
+                            class: "mobile-icon-btn",
+                            title: if theme().is_dark() { "Mode clair" } else { "Mode sombre" },
+                            onclick: move |_| {
+                                theme.write().toggle();
+                                let class = theme().to_class();
+                                let _ = document::eval(&format!(
+                                    "localStorage.setItem('portfolio_theme', '{class}'); document.documentElement.className = '{class}';"
+                                ));
+                            },
+                            if theme().is_dark() {
+                                svg {
+                                    width: "18",
+                                    height: "18",
+                                    view_box: "0 0 24 24",
+                                    fill: "none",
+                                    stroke: "currentColor",
+                                    stroke_width: "2",
+                                    stroke_linecap: "round",
+                                    stroke_linejoin: "round",
+                                    circle { cx: "12", cy: "12", r: "5" }
+                                    line { x1: "12", y1: "1", x2: "12", y2: "3" }
+                                    line { x1: "12", y1: "21", x2: "12", y2: "23" }
+                                    line { x1: "4.22", y1: "4.22", x2: "5.64", y2: "5.64" }
+                                    line { x1: "18.36", y1: "18.36", x2: "19.78", y2: "19.78" }
+                                    line { x1: "1", y1: "12", x2: "3", y2: "12" }
+                                    line { x1: "21", y1: "12", x2: "23", y2: "12" }
+                                    line { x1: "4.22", y1: "19.78", x2: "5.64", y2: "18.36" }
+                                    line { x1: "18.36", y1: "5.64", x2: "19.78", y2: "4.22" }
+                                }
+                            } else {
+                                svg {
+                                    width: "18",
+                                    height: "18",
+                                    view_box: "0 0 24 24",
+                                    fill: "none",
+                                    stroke: "currentColor",
+                                    stroke_width: "2",
+                                    stroke_linecap: "round",
+                                    stroke_linejoin: "round",
+                                    path { d: "M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" }
+                                }
+                            }
+                        }
+
+                        button {
+                            class: if mobile_open() { "mobile-menu-btn open" } else { "mobile-menu-btn" },
+                            aria_label: "Menu",
+                            onclick: move |_| mobile_open.toggle(),
+                            span { class: "hamburger-bar" }
+                            span { class: "hamburger-bar" }
+                            span { class: "hamburger-bar" }
+                        }
+                    }
+                }
+
+                // Mobile Dropdown Panel
+                if mobile_open() {
+                    div {
+                        class: "mobile-menu-backdrop",
+                        onclick: move |_| mobile_open.set(false),
+                    }
+                    div { class: "mobile-menu-dropdown",
+                        nav { class: "mobile-menu-links",
+                            Link {
+                                to: Route::Home {},
+                                class: link_class(matches!(current_route, Route::Home {})),
+                                onclick: move |_| mobile_open.set(false),
+                                span { {tr(l, "Accueil", "Home")} }
+                            }
+                            Link {
+                                to: Route::NotesHome {},
+                                class: link_class(is_notes_route),
+                                onclick: move |_| mobile_open.set(false),
+                                span { {tr(l, "Notes & Vault", "Notes & Vault")} }
+                            }
+                            Link {
+                                to: Route::CvPage {},
+                                class: link_class(matches!(current_route, Route::CvPage {})),
+                                onclick: move |_| mobile_open.set(false),
+                                span { {tr(l, "CV & Parcours", "Resume")} }
+                            }
+                            Link {
+                                to: Route::ProjectsHome {},
+                                class: link_class(matches!(current_route, Route::ProjectsHome {} | Route::ProjectPage { .. })),
+                                onclick: move |_| mobile_open.set(false),
+                                span { {tr(l, "Projets", "Projects")} }
+                            }
+                        }
+
+                        div { class: "mobile-menu-divider" }
+
+                        div { class: "mobile-menu-settings",
+                            button {
+                                class: "mobile-setting-row-btn",
+                                onclick: move |_| {
+                                    theme.write().toggle();
+                                    let class = theme().to_class();
+                                    let _ = document::eval(&format!(
+                                        "localStorage.setItem('portfolio_theme', '{class}'); document.documentElement.className = '{class}';"
+                                    ));
+                                },
+                                span { class: "setting-label", "Thème" }
+                                span { class: "tag-pill", if theme().is_dark() { "Dark" } else { "Light" } }
+                            }
+
+                            button {
+                                class: "mobile-setting-row-btn",
+                                onclick: move |_| {
+                                    lang.write().toggle();
+                                    let code = lang().code();
+                                    let _ = document::eval(&format!(
+                                        "localStorage.setItem('portfolio_lang', '{}');",
+                                        code
+                                    ));
+                                },
+                                span { class: "setting-label", "Langue" }
+                                span { class: "tag-pill", if lang() == Language::Fr { "FR" } else { "EN" } }
                             }
                         }
                     }

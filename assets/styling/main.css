@@ -86,6 +86,16 @@
   background-color: var(--bg-pill-light);
 }
 
+/* Mobile actions and menu (Hidden on Desktop) */
+.mobile-nav-actions {
+  display: none;
+}
+
+.mobile-menu-backdrop,
+.mobile-menu-dropdown {
+  display: none;
+}
+
 /* Layout Content Sections */
 .main-wrapper {
   flex: 1;
@@ -189,5 +199,298 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+  }
+}
+
+/* ==========================================================================
+   MOBILE & IPHONE ADAPTATIONS (max-width: 768px)
+   (Strictly isolated: does not alter the desktop web version)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Échelle de typographie globale réduite sur mobile */
+  html {
+    font-size: 14.5px !important;
+  }
+
+  body {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+  }
+
+  /* 1. Header & Navigation */
+  .hidden-mobile {
+    display: none !important;
+  }
+
+  .nav-inner {
+    height: 3.75rem !important;
+    padding: 0 1rem !important;
+  }
+
+  .desktop-nav-links {
+    display: none !important;
+  }
+
+  .mobile-nav-actions {
+    display: flex !important;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .mobile-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 50%;
+    font-size: 1.05rem;
+    cursor: pointer;
+    color: var(--text-heading);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .mobile-icon-btn:active {
+    transform: scale(0.95);
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .hamburger-bar {
+    width: 18px;
+    height: 2px;
+    background-color: var(--text-main);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .mobile-menu-btn.open .hamburger-bar:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .mobile-menu-btn.open .hamburger-bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-menu-btn.open .hamburger-bar:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .mobile-menu-backdrop {
+    display: block !important;
+    position: fixed;
+    top: 3.75rem;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    z-index: 998;
+    animation: mobileFadeIn 0.2s ease-out;
+  }
+
+  .mobile-menu-dropdown {
+    display: flex !important;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--nav-bg);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: 0 12px 24px -4px rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    z-index: 999;
+    animation: mobileSlideDown 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mobile-menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .mobile-menu-links .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 10px;
+    color: var(--text-main);
+  }
+
+  .mobile-menu-links .nav-link.active {
+    background-color: var(--bg-pill-light);
+    color: var(--text-heading);
+  }
+
+  .mobile-menu-icon {
+    font-size: 1.15rem;
+  }
+
+  .mobile-menu-divider {
+    height: 1px;
+    background-color: var(--border-subtle);
+    margin: 0.75rem 0;
+  }
+
+  .mobile-menu-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .mobile-setting-row-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  @keyframes mobileSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes mobileFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* 2. Suppression du double niveau de carte sur mobile & optimisation de l'espace */
+  .main-wrapper {
+    padding: 0.5rem !important;
+  }
+
+  .notes-layout {
+    gap: 0.75rem !important;
+  }
+
+  .main-content-card {
+    padding: 1rem 0.75rem !important;
+    border-radius: 12px !important;
+  }
+
+  /* Le rectangle blanc intérieur est complètement neutralisé sur mobile :
+     il ne reste qu'un seul rectangle blanc contenant la note */
+  .main-content-card .main-content-card {
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+
+  .note-obsidian {
+    padding: 0.25rem 0 !important;
+    max-width: 100% !important;
+    font-size: 0.9rem !important;
+    line-height: 1.55 !important;
+  }
+
+  .note-obsidian__title {
+    font-size: 1.35rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .note-obsidian__body {
+    font-size: 0.92rem !important;
+  }
+
+  .note-obsidian__body h1 {
+    font-size: 1.35rem !important;
+    margin-top: 1.2rem !important;
+  }
+
+  .note-obsidian__body h2 {
+    font-size: 1.18rem !important;
+    margin-top: 1rem !important;
+  }
+
+  .note-obsidian__body h3 {
+    font-size: 1.05rem !important;
+    margin-top: 0.85rem !important;
+  }
+
+  .note-obsidian__body p,
+  .note-obsidian__body li {
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+  }
+
+  .note-obsidian__body code,
+  .note-obsidian__body pre {
+    font-size: 0.82rem !important;
+  }
+
+  .note-obsidian__toc-summary {
+    padding: 0.6rem 0.9rem !important;
+    font-size: 0.88rem !important;
+  }
+
+  .note-obsidian__toc-item {
+    font-size: 0.82rem !important;
+  }
+
+  /* Cartes de projets & détails */
+  .project-card-title {
+    font-size: 1.05rem !important;
+  }
+
+  .project-card-summary {
+    font-size: 0.82rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .project-detail-title {
+    font-size: 1.45rem !important;
+  }
+
+  .project-detail-tagline {
+    font-size: 0.92rem !important;
+  }
+
+  .markdown-body {
+    font-size: 0.92rem !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Évite tout débordement horizontal de tableaux ou blocs de code sur iPhone */
+  .note-obsidian table {
+    display: block !important;
+    overflow-x: auto !important;
+    max-width: 100% !important;
   }
 }

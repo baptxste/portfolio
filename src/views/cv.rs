@@ -107,8 +107,27 @@ pub fn CvPage() -> Element {
                                 l: l,
                                 title_fr: "Outils & Méthodes",
                                 title_en: "Tools & Methods",
-                                tags: vec!["Git & GitHub", "Obsidian", "Linux", "WebAssembly (WASM)"],
+                                tags: vec!["Git", "CI/CD (Jenkins, github action)", "Linux", "Kubernetes"],
                             }
+                            TagList {
+                                l: l,
+                                title_fr: "Sec Dev tools",
+                                title_en: "Sec Dev tools",
+                                tags: vec!["Sysdig", "Sonarqube", "..", "Kubernetes"],
+                            }
+                            TagList {
+                                l: l,
+                                title_fr: "IA & ML",
+                                title_en: "AI & ML",
+                                tags: vec!["Pytorch", "Obsidian", "Linux", "WebAssembly (WASM)"],
+                            }
+                            TagList {
+                                l: l,
+                                title_fr: "Data",
+                                title_en: "Data",
+                                tags: vec!["Pandas", "Polar", "Dagster", "Alembic","Diesel"],
+                            }
+
                         }
                     }
                     TimelineSection {
