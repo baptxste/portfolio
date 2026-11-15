@@ -75,7 +75,7 @@ pub fn CvPage() -> Element {
                     div { class: "cv-contact-box",
                         div { class: "contact-row",
                             span { class: "contact-label", "EMAIL:" }
-                            a { href: "mailto:baptiste.chachura@me.com", style: "color: var(--text-link); font-weight: 600;", "baptiste.chachura@me.com" }
+                            a { href: "mailto:baptiste.chachura@gmail.com", style: "color: var(--text-link); font-weight: 600;", "baptiste.chachura@me.com" }
                         }
                         div { class: "contact-row",
                             span { class: "contact-label", {tr(l, "LOCALISATION:", "LOCATION:")} }
@@ -94,7 +94,7 @@ pub fn CvPage() -> Element {
                     div { style: "display: flex; flex-direction: column; gap: 1rem;",
                         h3 { style: "font-size: 1.125rem; font-weight: 700; color: var(--text-heading); display: flex; align-items: center; gap: 0.5rem;",
                             span { style: "padding: 0.375rem; background-color: var(--bg-pill-light); border-radius: 50%; font-size: 0.875rem;", "💻" }
-                            {tr(l, "Compétences Techniques", "Technical Skills")}
+                            {tr(l, "Compétences", "Technical")}
                         }
                         div { style: "display: flex; flex-direction: column; gap: 1rem;",
                             TagList {

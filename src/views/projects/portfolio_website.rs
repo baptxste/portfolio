@@ -1,13 +1,16 @@
 use dioxus::prelude::*;
 use crate::components::project_view::{ProjectView, ProjectItem, ProjectLink, ProjectSection};
 
+
+const IMG_1: Asset = asset!("/assets/images/logos_combines.png");
+
 pub fn project_data() -> ProjectItem {
     ProjectItem {
         slug: "portfolio-website".to_string(),
         title: "Portfolio & Vault Obsidian".to_string(),
         tageline: "Site web personnel & jardin numérique interactif bâti en Rust et Dioxus".to_string(),
         summary: "Conception et développement d'un portfolio moderne couplé à un parseur complet de vault Obsidian (wikilinks, callouts, KaTeX, coloration syntaxique syntect) déployé sur GitHub Pages via WebAssembly.".to_string(),
-        cover_image: "/assets/header.svg".to_string(),
+        cover_image: IMG_1.to_string(),
         tags: vec!["Rust".to_string(), "Dioxus 0.7".to_string(), "WebAssembly".to_string(), "Obsidian".to_string()],
         date: Some("2026".to_string()),
         status: Some("En production".to_string()),

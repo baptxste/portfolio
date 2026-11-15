@@ -1,13 +1,15 @@
 use dioxus::prelude::*;
 use crate::components::project_view::{ProjectView, ProjectItem, ProjectLink, ProjectSection};
 
+
+const IMG_1: Asset = asset!("/assets/images/how_transferable_are_feature_in_dnn.png");
 pub fn project_data() -> ProjectItem {
     ProjectItem {
         slug: "reproduction-study".to_string(),
         title: "Reproduction Study : Transferability of Features in Deep Neural Networks".to_string(),
         tageline: "Reproduction empirique de \"How transferable are features in deep neural networks?\" (Yosinski et al., NeurIPS 2014)".to_string(),
         summary: "Reproduction et analyse du papier fondateur de Yosinski et al. (2014) qui quantifie la généralité vs. spécificité des représentations apprises couche par couche dans un réseau convolutif, et mesure l'impact du transfert de features sur les performances en généralisation.".to_string(),
-        cover_image: "/assets/vault/mlp.png".to_string(),
+        cover_image: IMG_1.to_string(),
         tags: vec!["Deep Learning".to_string(), "Python".to_string(), "PyTorch".to_string(), "Transfer Learning".to_string(), "Recherche ML".to_string()],
         date: Some("2026".to_string()),
         status: Some("Recherche / Reproduction".to_string()),

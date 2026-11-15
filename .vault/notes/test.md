@@ -5,7 +5,7 @@ tags:
   - latex
   - formatage
 date: 2026-09-21
-publish: true
+publish: false
 ---
 ![[transformer_block.png]]
 

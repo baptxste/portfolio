@@ -36,6 +36,10 @@ publish: true
 - direnv gestionnaire de secret plus intelligent que un .profile
 - nu shell, "terminal" qui permet une meilleure lecture/ gestions de tableaux
 
+# Mac OS
+
+- clipboard manager : maccy
+- Gestion de docker sur mac : colima
 # IOS 
 
 - equivalent de xcode mais sur linux et windows : xtool (à tester)

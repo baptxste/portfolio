@@ -1,5 +1,5 @@
 ---
-title: template
+title: Data
 tags:
   - data
   - pipeline
