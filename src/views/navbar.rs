@@ -32,6 +32,15 @@ pub fn Navbar() -> Element {
     };
     let mut open = use_signal(|| false);
     let mut mobile_open = use_signal(|| false);
+    let mut vault_open = use_signal(|| false);
+
+    // Auto-close mobile drawers when route changes
+    let route_str = current_route.to_string();
+    use_effect(use_reactive!(|(route_str,)| {
+        let _ = route_str;
+        vault_open.set(false);
+        mobile_open.set(false);
+    }));
     
     rsx! {
         div {
@@ -243,7 +252,33 @@ pub fn Navbar() -> Element {
             // Main Content Area with Conditional FileTree Sidebar for Notes
             if is_notes_route {
                 div { class: "main-wrapper notes-layout",
-                    FileTree { notes }
+                    // Mobile trigger button to toggle the vault explorer
+                    div { class: "mobile-vault-bar",
+                        button {
+                            class: "mobile-vault-toggle-btn",
+                            onclick: move |_| vault_open.toggle(),
+                            span { class: "mobile-vault-toggle-left",
+                                span { "📂" }
+                                span { {tr(l, "Explorateur du Vault", "Vault Explorer")} }
+                            }
+                            span { class: "mobile-vault-chevron", if vault_open() { "▲" } else { "▼" } }
+                        }
+                    }
+
+                    // Backdrop overlay on mobile that masks note content when open
+                    if vault_open() {
+                        div {
+                            class: "vault-drawer-backdrop",
+                            onclick: move |_| vault_open.set(false),
+                        }
+                    }
+
+                    // FileTree container: drawer on mobile, sticky sidebar on desktop
+                    div {
+                        class: if vault_open() { "file-tree-container open" } else { "file-tree-container" },
+                        FileTree { notes }
+                    }
+
                     main { class: "main-content-card",
                         Outlet::<Route> {}
                     }
