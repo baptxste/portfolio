@@ -1,11 +1,12 @@
-- [] ajouter la section projet 
+- [x] ajouter la section projet 
 - [] makefile (clean, rebuild images, ...)
 - [] update github workflow pour rebuild les images
 - [] trier les notes par ordre alphabetique
 - [] Visualiseur de graph comme obsidian
-- [] gérer le cas ou on a un lien interne mort dans une note ca doit renvoyer vers 404 (cf note pca)
-- [] améliorer parsing des liens externes pour qu'ils ne soient pas forcement inline si ils sont sur des lignes différentes dans la note.
+- [x] gérer le cas ou on a un lien interne mort dans une note ca doit renvoyer vers 404 (cf note pca)
+- [x] améliorer parsing des liens externes pour qu'ils ne soient pas forcement inline si ils sont sur des lignes différentes dans la note.
 - [x] améliorer la gestion des tableau markdown 
 - [] bouton pour signaler un pb qui dirige vers github
-- [] fair le cv en latext et automatiser le build dans la CI
+- [x] fair le cv en latext 
+- [] automatiser le build du cv  dans la CI
 - [x] faire un sommaire cliquable en haut de note pour scrolle directement à la partie de la note

@@ -1,0 +1,107 @@
+<!-- homelab_plateforme_k8s.html -->
+<svg width="930" height="450" viewBox="0 0 930 450" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .card-gold { fill: #fcf8ef; stroke: #cba258; stroke-width: 1.8px; }
+    .t-gold-1 { fill: #8c6b2d; }
+    .t-gold-2 { fill: #b08a3c; }
+    .halo-thin { paint-order: stroke fill; stroke: #ffffff; stroke-width: 1px; stroke-linejoin: round; }
+  </style>
+
+  <text x="465" y="32" text-anchor="middle" class="title halo" style="font-size:16px">Plateforme Kubernetes du homelab</text>
+
+  <g transform="translate(30, 55)">
+    <rect rx="22" ry="22" class="container-dashed" width="870" height="334" />
+    <text x="435" y="26" text-anchor="middle" class="title halo">Cluster Talos Linux + Kubernetes (VLAN 30)</text>
+
+    <!-- Colonne 1 : Entrée -->
+    <g transform="translate(20, 48)">
+      <rect rx="15" ry="15" class="pill-accent" width="195" height="30" />
+      <text x="97" y="20" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Entrée</text>
+    </g>
+    <g transform="translate(20, 96)">
+      <rect rx="14" ry="14" class="card-gold" width="195" height="62" />
+      <text x="97" y="26" text-anchor="middle" font-weight="bold" font-size="12" class="t-gold-1">Newt</text>
+      <text x="97" y="44" text-anchor="middle" font-size="11" font-weight="500" class="t-gold-2">Tunnel sortant Pangolin</text>
+    </g>
+    <g transform="translate(20, 174)">
+      <rect rx="14" ry="14" class="card-gold" width="195" height="62" />
+      <text x="97" y="26" text-anchor="middle" font-weight="bold" font-size="12" class="t-gold-1">Traefik public</text>
+      <text x="97" y="44" text-anchor="middle" font-size="11" font-weight="500" class="t-gold-2">Ingress internet</text>
+    </g>
+    <g transform="translate(20, 252)">
+      <rect rx="14" ry="14" class="card" width="195" height="62" />
+      <text x="97" y="26" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Traefik interne</text>
+      <text x="97" y="44" text-anchor="middle" class="subtitle">MetalLB, accès LAN/VPN</text>
+    </g>
+
+    <!-- Colonne 2 : Sécurité -->
+    <g transform="translate(230, 48)">
+      <rect rx="15" ry="15" class="pill-accent" width="195" height="30" />
+      <text x="97" y="20" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Sécurité</text>
+    </g>
+    <g transform="translate(230, 96)">
+      <rect rx="14" ry="14" class="card" width="195" height="62" />
+      <text x="97" y="26" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Authentik</text>
+      <text x="97" y="44" text-anchor="middle" class="subtitle">SSO + MFA</text>
+    </g>
+    <g transform="translate(230, 174)">
+      <rect rx="14" ry="14" class="card" width="195" height="62" />
+      <text x="97" y="26" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">CrowdSec</text>
+      <text x="97" y="44" text-anchor="middle" class="subtitle">Bouncer Traefik</text>
+    </g>
+    <g transform="translate(230, 252)">
+      <rect rx="14" ry="14" class="card" width="195" height="62" />
+      <text x="97" y="26" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Cilium</text>
+      <text x="97" y="44" text-anchor="middle" class="subtitle">NetworkPolicies, Hubble</text>
+    </g>
+
+    <!-- Colonne 3 : Contrôle -->
+    <g transform="translate(440, 48)">
+      <rect rx="15" ry="15" class="pill-accent" width="195" height="30" />
+      <text x="97" y="20" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Contrôle</text>
+    </g>
+    <g transform="translate(440, 96)">
+      <rect rx="14" ry="14" class="card" width="195" height="62" />
+      <text x="97" y="26" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Kyverno</text>
+      <text x="97" y="44" text-anchor="middle" class="subtitle">Admission, Pod Security</text>
+    </g>
+    <g transform="translate(440, 174)">
+      <rect rx="14" ry="14" class="card" width="195" height="62" />
+      <text x="97" y="26" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Falco</text>
+      <text x="97" y="44" text-anchor="middle" class="subtitle">Détection au runtime</text>
+    </g>
+    <g transform="translate(440, 252)">
+      <rect rx="14" ry="14" class="card" width="195" height="62" />
+      <text x="97" y="26" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">OpenBao</text>
+      <text x="97" y="44" text-anchor="middle" class="subtitle">Secrets + External Secrets</text>
+    </g>
+
+    <!-- Colonne 4 : Exploitation -->
+    <g transform="translate(650, 48)">
+      <rect rx="15" ry="15" class="pill-accent" width="195" height="30" />
+      <text x="97" y="20" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Exploitation</text>
+    </g>
+    <g transform="translate(650, 96)">
+      <rect rx="14" ry="14" class="card" width="195" height="62" />
+      <text x="97" y="26" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Argo CD</text>
+      <text x="97" y="44" text-anchor="middle" class="subtitle">GitOps depuis Forgejo</text>
+    </g>
+    <g transform="translate(650, 174)">
+      <rect rx="14" ry="14" class="card" width="195" height="62" />
+      <text x="97" y="26" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Prometheus</text>
+      <text x="97" y="44" text-anchor="middle" class="subtitle">Grafana + Loki</text>
+    </g>
+    <g transform="translate(650, 252)">
+      <rect rx="14" ry="14" class="card" width="195" height="62" />
+      <text x="97" y="26" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Longhorn</text>
+      <text x="97" y="44" text-anchor="middle" class="subtitle">Stockage + backups</text>
+    </g>
+  </g>
+
+  <!-- Légende -->
+  <line x1="40" y1="422" x2="72" y2="422" stroke="#cba258" stroke-width="2.5" stroke-linecap="round" />
+  <text x="80" y="426" font-size="11" font-weight="600" class="t-gold-1 halo-thin">Chemin public</text>
+  <rect rx="9" ry="9" x="194" y="413" width="44" height="18" fill="#ffffff" />
+  <line x1="200" y1="422" x2="232" y2="422" stroke="#286044" stroke-width="2.5" stroke-linecap="round" />
+  <text x="246" y="426" font-size="11" font-weight="600" class="halo-thin">Chemin privé</text>
+</svg>

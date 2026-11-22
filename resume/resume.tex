@@ -1,0 +1,137 @@
+%-------------------------
+% resume.tex : contenu du CV (français + anglais dans le même fichier)
+%
+% Chaque texte traduisible s'écrit  \trad{français}{english}
+% Ce qui est identique dans les deux langues (noms, outils, dates) s'écrit une seule fois.
+%
+% Compilation : make        (les deux versions)
+%               make fr     (français)   make en   (anglais)
+%-------------------------
+\documentclass[a4paper,11pt]{article}
+\input{preamble}
+
+\begin{document}
+
+%-----------CONTACT------------------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\Huge Baptiste Chachura \vspace{2pt}} &
+  \href{https://baptxste.github.io/portfolio/}{\uline{Portfolio}} $|$
+  \href{https://github.com/baptxste}{\uline{GitHub}} $|$
+  \href{https://www.linkedin.com/in/baptiste-chachura}{\uline{LinkedIn}} \\
+  \trad{Ingénieur IA \& Machine Learning}{AI \& Machine Learning Engineer} &
+  \href{mailto:baptiste.chachura@gmail.com}{\uline{baptiste.chachura@gmail.com}} $|$
+  \trad{Tél : }{Phone: }07 61 36 92 68 \\
+\end{tabular*}
+
+
+%-----------PROFIL / SUMMARY-----------
+\section{\trad{Profil}{Profile}}
+\small{
+  \trad
+  {Ingénieur diplômé de \textbf{Centrale Marseille} et du \textbf{Master IAAA} (Intelligence Artificielle), alliant vision stratégique, rigueur logicielle (\textbf{Rust}, \textbf{Python}) et expertise en \textbf{Deep Learning}, \textbf{agents IA} et \textbf{MLOps}. Expérience concrète de la R\&D à la mise en production chez \textbf{Amundi} et \textbf{Airbus Helicopters}.}
+  {Graduate engineer from \textbf{Centrale Marseille} and \textbf{MSc in AI} (IAAA), combining strategic vision, software engineering rigor (\textbf{Rust}, \textbf{Python}), and expertise in \textbf{Deep Learning}, \textbf{AI agents}, and \textbf{MLOps}. Proven track record from R\&D to production deployment at \textbf{Amundi} and \textbf{Airbus Helicopters}.}
+}
+
+
+%-----------EXPÉRIENCES / EXPERIENCE-----------
+\section{\trad{Expériences professionnelles}{Professional Experience}}
+\resumeHeadingListStart{}
+  \resumeQuadHeading
+    {\trad{Ingénieur IA \& Innovation}{AI \& Innovation Engineer}}{10/2025 -- \trad{Présent}{Present}}
+    {Amundi -- Fund Channel}{Luxembourg}
+    \resumeItemListStart{}
+      \resumeItem{\trad
+        {\textbf{Mise en production} d'une application d'extraction de données structurées depuis des prospectus financiers ($> 1\,000$ pages) : architecture full-stack, monitoring et déploiement \textbf{Kubernetes}.}
+        {\textbf{Production rollout} of a structured data extraction platform from fund prospectuses ($> 1,000$ pages): full-stack architecture, monitoring, and \textbf{Kubernetes} deployment.}}
+      \resumeItem{\trad
+        {Conception d'une plateforme interne de déploiement rapide de POCs IA, serveurs \textbf{MCP} et harnais CLI pour agents de développement.}
+        {Design of an internal rapid AI POC hosting platform, \textbf{MCP} servers, and CLI harness for coding agents.}}
+      \resumeItem{\trad
+        {Mise en place de l'\textbf{AIOps} avec \textbf{Langfuse} (suivi des coûts et latence des agents), suivi des vulnérabilités (\textbf{SecDev}) et gouvernance IA.}
+        {Implemented \textbf{AIOps} with \textbf{Langfuse} (agent cost and latency tracking), vulnerability remediation (\textbf{SecDev}), and AI governance.}}
+      \resumeItem{\trad
+        {Référent du « Genius Bar IA », diffusion des pratiques de développement assisté par IA (Claude Code, RAG, agents) et formation des équipes.}
+        {Referent for the 'AI Genius Bar', promoting AI-assisted development practices (Claude Code, RAG, agents), and training teams.}}
+    \resumeItemListEnd{}
+
+  \resumeQuadHeading
+    {\trad{Ingénieur Machine Learning (Alternance)}{Machine Learning Engineer (Apprenticeship)}}{09/2023 -- 10/2025}
+    {Airbus Helicopters}{Marignane}
+    \resumeItemListStart{}
+      \resumeItem{\trad
+        {Conception d'un agent conversationnel temps réel (vocal et textuel) générant des tableaux de bord en langage naturel en environnement contraint hors-ligne.}
+        {Designed a real-time conversational agent (voice and text) generating live dashboards from natural language queries in constrained, offline environments.}}
+      \resumeItem{\trad
+        {Déploiement d'un pipeline audio temps réel en \textbf{Rust} (détection de mot de réveil, filtrage, transcription Whisper) et micro-services \textbf{Docker} multi-GPU.}
+        {Deployed a real-time audio pipeline in \textbf{Rust} (wake-word detection, filtering, Whisper transcription) and multi-GPU \textbf{Docker} microservices.}}
+      \resumeItem{\trad
+        {\textbf{Fine-tuning} de LLMs open-source ($< 10$B paramètres) pour la génération de requêtes SQL complexes, sans accès internet.}
+        {\textbf{Fine-tuning} of open-source LLMs ($< 10$B parameters) for complex SQL query generation on-premise without internet access.}}
+      \resumeItem{\trad
+        {État de l'art ASR/diarisation/LLM et suivi des expérimentations avec \textbf{MLflow}.}
+        {Survey of state-of-the-art ASR/diarization/LLMs and experiment tracking with \textbf{MLflow}.}}
+    \resumeItemListEnd{}
+
+  \resumeQuadHeading
+    {\trad{Stage International IA \& Data}{International AI \& Data Internship}}{2024}
+    {Airbus Helicopters}{\trad{Donauwörth (Allemagne)}{Donauwörth (Germany)}}
+    \resumeItemListStart{}
+      \resumeItem{\trad
+        {Développement d'un outil d'agrégation et d'interpolation de flux de données aéronautiques et modèles de classification.}
+        {Development of a data stream aggregation and interpolation tool for flight test data, and classification models.}}
+    \resumeItemListEnd{}
+\resumeHeadingListEnd{}
+
+
+%-----------FORMATION / EDUCATION-----------
+\section{\trad{Formation}{Education}}
+  \resumeHeadingListStart{}
+    \resumeQuadHeading
+      {\trad{Master IAAA (Intelligence Artificielle \& Apprentissage Automatique)}{MSc in AI \& Machine Learning (IAAA)}}{2024 -- 2025}
+      {\trad{Aix-Marseille Université}{Aix-Marseille University}}{Marseille}
+      \resumeItemListStart{}
+        \resumeItem{\trad
+          {Deep Learning (Transformers, CNN, GNN), LLM, NLP, Apprentissage par renforcement (Q-learning, MDP), vision par ordinateur.}
+          {Deep Learning (Transformers, CNN, GNN), LLMs, NLP, Reinforcement Learning (Q-learning, MDP), computer vision.}}
+      \resumeItemListEnd{}
+
+    \resumeQuadHeading
+      {\trad{Diplôme d'Ingénieur Centralien}{Centralien Engineering Degree (MSc level)}}{2022 -- 2025}
+      {Centrale Marseille}{Marseille}
+      \resumeItemListStart{}
+        \resumeItem{\trad
+          {Formation généraliste : modélisation mathématique, MLOps, architecture logicielle, gestion de projet agile, finance et stratégie.}
+          {Generalist engineering curriculum: mathematical modeling, MLOps, software architecture, agile project management, finance, and strategy.}}
+      \resumeItemListEnd{}
+
+    \resumeQuadHeading
+      {\trad{Classes Préparatoires aux Grandes Écoles (CPGE PCSI / PC*)}{Preparatory Classes for Grandes Écoles (CPGE PCSI / PC*)}}{2019 -- 2022}
+      {Lycée Descartes}{Tours}
+      \resumeItemListStart{}
+        \resumeItem{\trad
+          {Formation intensive en mathématiques avancées, physique, chimie et informatique.}
+          {Intensive curriculum in advanced mathematics, physics, chemistry, and computer science.}}
+      \resumeItemListEnd{}
+  \resumeHeadingListEnd{}
+
+
+%-----------COMPÉTENCES / SKILLS-----------
+\section{\trad{Compétences techniques}{Technical Skills}}
+  \resumeHeadingListStart{}
+    \resumeSectionType{\trad{IA \& ML}{AI \& ML}}{PyTorch, Transformers, PEFT, LangChain, RAG, Fine-tuning, RL, Datasets, Scikit-Learn}
+    \resumeSectionType{\trad{Langages}{Languages}}{Python, Rust, C++, SQL, TypeScript, Bash}
+    \resumeSectionType{\trad{Data \& Systèmes}{Data \& Systems}}{Docker, Kubernetes, Linux, PostgreSQL, SQL Server, MongoDB, S3, Git, CI/CD (Jenkins, Actions)}
+    \resumeSectionType{AIOps \& SecDev}{Langfuse, MLflow, Sysdig, Black Duck, SonarQube, CUDA}
+    \resumeSectionType{\trad{Langues \& Prix}{Languages \& Awards}}{\trad{Anglais C1 (TOEIC 980/990), 1\textsuperscript{ère} place Hackathon IA Airbus (Swarm RL)}{English C1 (TOEIC 980/990), 1\textsuperscript{st} place Airbus AI Hackathon (Swarm RL)}}
+  \resumeHeadingListEnd{}
+
+
+%----------------CENTRES D'INTÉRÊT / INTERESTS-----------
+\section{\trad{Centres d'intérêt}{Interests}}
+\small{
+  \trad
+  {Volleyball en compétition (Capitaine), Voile en régate, Open source, Homelab \& auto-hébergement.}
+  {Competitive volleyball (Captain), Regatta sailing, Open source, Homelab \& self-hosting.}
+}
+
+\end{document}

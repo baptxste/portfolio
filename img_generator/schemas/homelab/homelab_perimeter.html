@@ -1,0 +1,102 @@
+<!-- homelab_perimetre.html -->
+<svg width="1090" height="460" viewBox="0 0 1090 460" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .card-gold { fill: #fcf8ef; stroke: #cba258; stroke-width: 1.8px; }
+    .t-gold-1 { fill: #8c6b2d; }
+    .t-gold-2 { fill: #b08a3c; }
+    .halo-thin { paint-order: stroke fill; stroke: #ffffff; stroke-width: 1px; stroke-linejoin: round; }
+  </style>
+
+  <text x="545" y="32" text-anchor="middle" class="title halo" style="font-size:16px">Périmètre réseau du homelab</text>
+
+  <!-- Internet -->
+  <g transform="translate(30, 202)">
+    <rect rx="35" ry="35" class="pill" width="140" height="70" />
+    <text x="70" y="34" text-anchor="middle" class="title">Internet</text>
+    <text x="70" y="51" text-anchor="middle" class="subtitle">Réseau public</text>
+  </g>
+
+  <!-- Internet vers les deux entrées -->
+  <path d="M 175,237 C 205,237 205,153 226,153" stroke="#cba258" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-gold)" />
+  <path d="M 175,237 C 205,237 205,321 226,321" class="arrow" marker-end="url(#arrow)" />
+
+  <!-- Entrée publique -->
+  <g transform="translate(230, 115)">
+    <rect rx="16" ry="16" class="card-gold" width="200" height="76" />
+    <text x="100" y="32" text-anchor="middle" font-weight="bold" font-size="13" class="t-gold-1">VPS relais</text>
+    <text x="100" y="52" text-anchor="middle" font-size="11" font-weight="500" class="t-gold-2">Pangolin + CrowdSec</text>
+  </g>
+
+  <!-- Entrée privée -->
+  <g transform="translate(230, 283)">
+    <rect rx="16" ry="16" class="card" width="200" height="76" />
+    <text x="100" y="32" text-anchor="middle" class="title">VPN WireGuard</text>
+    <text x="100" y="52" text-anchor="middle" class="subtitle">Sur OPNsense, ou Headscale</text>
+  </g>
+
+  <!-- Entrées vers le pare-feu -->
+  <path d="M 430,153 C 460,153 460,225 486,225" stroke="#cba258" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-gold)" />
+  <path d="M 430,321 C 460,321 460,249 486,249" class="arrow" marker-end="url(#arrow)" />
+
+  <!-- Pare-feu OPNsense -->
+  <g transform="translate(490, 70)">
+    <rect rx="22" ry="22" class="container-dashed" width="260" height="334" />
+    <text x="130" y="26" text-anchor="middle" class="title halo">Pare-feu OPNsense</text>
+
+    <g transform="translate(20, 46)">
+      <rect rx="14" ry="14" class="card" width="220" height="56" />
+      <text x="110" y="24" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Suricata</text>
+      <text x="110" y="42" text-anchor="middle" class="subtitle">IDS/IPS sur tout le trafic</text>
+    </g>
+    <g transform="translate(20, 118)">
+      <rect rx="14" ry="14" class="card" width="220" height="56" />
+      <text x="110" y="24" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Unbound</text>
+      <text x="110" y="42" text-anchor="middle" class="subtitle">DNS interne (split-horizon)</text>
+    </g>
+    <g transform="translate(20, 190)">
+      <rect rx="14" ry="14" class="card" width="220" height="56" />
+      <text x="110" y="24" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">CrowdSec</text>
+      <text x="110" y="42" text-anchor="middle" class="subtitle">Bouncer sur le WAN</text>
+    </g>
+    <g transform="translate(20, 262)">
+      <rect rx="14" ry="14" class="card" width="220" height="56" />
+      <text x="110" y="24" text-anchor="middle" font-weight="bold" font-size="12" class="text-accent">Règles inter-VLAN</text>
+      <text x="110" y="42" text-anchor="middle" class="subtitle">Tout bloqué par défaut</text>
+    </g>
+  </g>
+
+  <!-- Pare-feu vers les VLANs -->
+  <path d="M 750,237 C 775,237 775,117 796,117" class="arrow" marker-end="url(#arrow)" />
+  <path d="M 750,237 C 775,237 775,197 796,197" class="arrow" marker-end="url(#arrow)" />
+  <path d="M 750,237 C 775,237 775,277 796,277" class="arrow" marker-end="url(#arrow)" />
+  <path d="M 750,237 C 775,237 775,357 796,357" class="arrow" marker-end="url(#arrow)" />
+
+  <!-- VLANs -->
+  <g transform="translate(800, 86)">
+    <rect rx="14" ry="14" class="card" width="260" height="62" />
+    <text x="20" y="28" font-weight="bold" font-size="12" class="text-accent">VLAN 10 · Admin</text>
+    <text x="20" y="46" class="subtitle">Proxmox, BMC, switch</text>
+  </g>
+  <g transform="translate(800, 166)">
+    <rect rx="14" ry="14" class="card" width="260" height="62" />
+    <text x="20" y="28" font-weight="bold" font-size="12" class="text-accent">VLAN 20 · LAN</text>
+    <text x="20" y="46" class="subtitle">PC et téléphones</text>
+  </g>
+  <g transform="translate(800, 246)">
+    <rect rx="14" ry="14" class="card" width="260" height="62" style="fill:#d4e9e2;stroke-width:2.2px" />
+    <text x="20" y="28" font-weight="bold" font-size="12" class="text-accent">VLAN 30 · Kubernetes</text>
+    <text x="20" y="46" class="subtitle">Nœuds Talos, MetalLB, Traefik</text>
+  </g>
+  <g transform="translate(800, 326)">
+    <rect rx="14" ry="14" class="card" width="260" height="62" />
+    <text x="20" y="28" font-weight="bold" font-size="12" class="text-accent">VLAN 40 · IoT</text>
+    <text x="20" y="46" class="subtitle">Isolé : Internet seul</text>
+  </g>
+
+  <!-- Légende -->
+  <line x1="40" y1="432" x2="72" y2="432" stroke="#cba258" stroke-width="2.5" stroke-linecap="round" />
+  <text x="80" y="436" font-size="11" font-weight="600" class="t-gold-1 halo-thin">Chemin public</text>
+  <rect rx="9" ry="9" x="194" y="423" width="44" height="18" fill="#ffffff" />
+  <line x1="200" y1="432" x2="232" y2="432" stroke="#286044" stroke-width="2.5" stroke-linecap="round" />
+  <text x="246" y="436" font-size="11" font-weight="600" class="halo-thin">Chemin privé</text>
+</svg>

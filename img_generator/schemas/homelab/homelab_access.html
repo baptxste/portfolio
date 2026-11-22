@@ -1,0 +1,93 @@
+<!-- homelab_chemins_acces.html -->
+<svg width="1030" height="420" viewBox="0 0 1030 420" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .pill-gold { fill: #fcf8ef; stroke: #cba258; stroke-width: 1.8px; }
+    .t-gold-1 { fill: #8c6b2d; }
+    .t-gold-2 { fill: #b08a3c; }
+    .halo-thin { paint-order: stroke fill; stroke: #ffffff; stroke-width: 1px; stroke-linejoin: round; }
+  </style>
+
+  <text x="515" y="32" text-anchor="middle" class="title halo" style="font-size:16px">Chemins d'accès : public et privé</text>
+
+  <!-- Voie publique -->
+  <g transform="translate(30, 55)">
+    <rect rx="22" ry="22" class="container-dashed" width="970" height="145" style="stroke:#dfc49d" />
+    <text x="20" y="26" font-weight="bold" font-size="13" class="t-gold-1 halo">Chemin public : exposé sur Internet, le strict minimum</text>
+
+    <g transform="translate(20, 48)">
+      <rect rx="35" ry="35" class="pill-gold" width="156" height="70" />
+      <text x="78" y="32" text-anchor="middle" font-weight="bold" font-size="14" class="t-gold-1">Internet</text>
+      <text x="78" y="50" text-anchor="middle" font-size="11" font-weight="500" class="t-gold-2">Clients externes</text>
+    </g>
+    <path d="M 180,83 L 205,83" stroke="#cba258" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrow-gold)" />
+
+    <g transform="translate(210, 48)">
+      <rect rx="35" ry="35" class="pill-gold" width="156" height="70" />
+      <text x="78" y="32" text-anchor="middle" font-weight="bold" font-size="14" class="t-gold-1">VPS Pangolin</text>
+      <text x="78" y="50" text-anchor="middle" font-size="11" font-weight="500" class="t-gold-2">WireGuard + CrowdSec</text>
+    </g>
+    <path d="M 370,83 L 395,83" stroke="#cba258" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrow-gold)" />
+
+    <g transform="translate(400, 48)">
+      <rect rx="35" ry="35" class="pill-gold" width="156" height="70" />
+      <text x="78" y="32" text-anchor="middle" font-weight="bold" font-size="14" class="t-gold-1">Newt</text>
+      <text x="78" y="50" text-anchor="middle" font-size="11" font-weight="500" class="t-gold-2">Tunnel sortant</text>
+    </g>
+    <path d="M 560,83 L 585,83" stroke="#cba258" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrow-gold)" />
+
+    <g transform="translate(590, 48)">
+      <rect rx="35" ry="35" class="pill-gold" width="156" height="70" />
+      <text x="78" y="32" text-anchor="middle" font-weight="bold" font-size="14" class="t-gold-1">Traefik public</text>
+      <text x="78" y="50" text-anchor="middle" font-size="11" font-weight="500" class="t-gold-2">SSO + CrowdSec</text>
+    </g>
+    <path d="M 750,83 L 775,83" stroke="#cba258" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrow-gold)" />
+
+    <g transform="translate(780, 48)">
+      <rect rx="35" ry="35" class="pill-gold" width="156" height="70" style="stroke-width:2.2px" />
+      <text x="78" y="32" text-anchor="middle" font-weight="bold" font-size="14" class="t-gold-1">Apps exposées</text>
+      <text x="78" y="50" text-anchor="middle" font-size="11" font-weight="500" class="t-gold-2">Le strict minimum</text>
+    </g>
+  </g>
+
+  <!-- Voie privée -->
+  <g transform="translate(30, 225)">
+    <rect rx="22" ry="22" class="container-dashed" width="970" height="145" />
+    <text x="20" y="26" class="title halo">Chemin privé : accès par VPN uniquement</text>
+
+    <g transform="translate(20, 48)">
+      <rect rx="35" ry="35" class="pill" width="156" height="70" />
+      <text x="78" y="32" text-anchor="middle" class="title">Client VPN</text>
+      <text x="78" y="50" text-anchor="middle" class="subtitle">Poste ou téléphone</text>
+    </g>
+    <path d="M 180,83 L 205,83" class="arrow" marker-end="url(#arrow)" />
+
+    <g transform="translate(210, 48)">
+      <rect rx="35" ry="35" class="pill" width="156" height="70" />
+      <text x="78" y="32" text-anchor="middle" class="title">WireGuard</text>
+      <text x="78" y="50" text-anchor="middle" class="subtitle">Sur OPNsense</text>
+    </g>
+    <path d="M 370,83 L 395,83" class="arrow" marker-end="url(#arrow)" />
+
+    <g transform="translate(400, 48)">
+      <rect rx="35" ry="35" class="pill" width="156" height="70" />
+      <text x="78" y="32" text-anchor="middle" class="title">MetalLB</text>
+      <text x="78" y="50" text-anchor="middle" class="subtitle">IP interne</text>
+    </g>
+    <path d="M 560,83 L 585,83" class="arrow" marker-end="url(#arrow)" />
+
+    <g transform="translate(590, 48)">
+      <rect rx="35" ry="35" class="pill" width="156" height="70" />
+      <text x="78" y="32" text-anchor="middle" class="title">Traefik interne</text>
+      <text x="78" y="50" text-anchor="middle" class="subtitle">TLS DNS-01</text>
+    </g>
+    <path d="M 750,83 L 775,83" class="arrow" marker-end="url(#arrow)" />
+
+    <g transform="translate(780, 48)">
+      <rect rx="35" ry="35" class="pill-accent" width="156" height="70" style="stroke-width:2.2px" />
+      <text x="78" y="32" text-anchor="middle" class="title">Apps privées</text>
+      <text x="78" y="50" text-anchor="middle" class="subtitle">Tout par défaut</text>
+    </g>
+  </g>
+
+  <text x="515" y="398" text-anchor="middle" font-size="11" font-weight="600" class="subtitle halo-thin">Colonnes 3 à 5 : dans le cluster Kubernetes (VLAN 30), NetworkPolicies en deny par défaut</text>
+</svg>

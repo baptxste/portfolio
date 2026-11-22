@@ -26,7 +26,6 @@ pub struct TimelineEntry {
 #[derive(Props, Clone, PartialEq)]
 pub struct SectionHeaderProps {
     pub l: Language,
-    pub icon: &'static str,
     pub title_fr: &'static str,
     pub title_en: &'static str,
 }
@@ -63,7 +62,6 @@ pub fn SectionHeader(props: SectionHeaderProps) -> Element {
 
     rsx! {
         h3 { class: "text-lg font-semibold theme-text-heading flex items-center gap-2.5",
-            span { class: "timeline-icon-badge p-1.5 rounded-full text-sm", "{props.icon}" }
             { tr(props.l, props.title_fr, props.title_en) }
         }
     }
@@ -84,7 +82,7 @@ pub struct TimelineProps {
 pub fn Timeline(props: TimelineProps) -> Element {
     rsx! {
         ScrollArea {  class: "timeline-rail",
-            height: "20em",
+            height: "36em",
             direction: ScrollDirection::Vertical,
             for entry in props.entries.iter() {
                 div { class: "timeline-item",
@@ -116,7 +114,6 @@ pub fn Timeline(props: TimelineProps) -> Element {
 #[derive(Props, Clone, PartialEq)]
 pub struct TimelineSectionProps {
     pub l: Language,
-    pub icon: &'static str,
     pub title_fr: &'static str,
     pub title_en: &'static str,
     pub entries: Vec<TimelineEntry>,
@@ -128,7 +125,6 @@ pub fn TimelineSection(props: TimelineSectionProps) -> Element {
         div { class: "space-y-4",
             SectionHeader {
                 l: props.l,
-                icon: props.icon,
                 title_fr: props.title_fr,
                 title_en: props.title_en,
             }
@@ -149,7 +145,6 @@ pub fn TimelineSection(props: TimelineSectionProps) -> Element {
 //     rsx! {
 //         TimelineSection {
 //             l: l,
-//             icon: "🎓",
 //             title_fr: "Formation & Parcours",
 //             title_en: "Education & Background",
 //             entries: vec![

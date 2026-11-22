@@ -19,6 +19,8 @@ publish: true
 - DB eaver -> gestionnaire DB
 - db IA qui gère équivalent postgres, qdrant, neo4j -> helixdb
 
+# Sécurité / risque 
+- [owasp gen AI ](https://genai.owasp.org/)
 # API testing
 
 - Insominia (dépendances cloud)

@@ -1,5 +1,7 @@
 //! The components module contains shared UI components.
 
+pub mod banner;
+pub mod experience_section;
 pub mod file_tree;
 pub mod popover;
 

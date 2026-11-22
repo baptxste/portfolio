@@ -1,0 +1,4 @@
+{
+    // disable code hint
+  "editor.hover.enabled": "off"
+}

@@ -1,0 +1,139 @@
+%-------------------------
+% preamble.tex : réglages, styles et commandes (à modifier rarement)
+% Basé sur le template Rezume (Nanu Panchamurthy) / https://github.com/sb2nov/resume
+% License : MIT
+%-------------------------
+
+%------------LANGUE----------------
+% La langue est choisie à la compilation : \def\CVLANG{fr} ou \def\CVLANG{en}
+% (voir le Makefile). Par défaut : français.
+\ifdefined\CVLANG\else\def\CVLANG{fr}\fi
+\newif\ifen
+\def\cvlangen{en}
+\ifx\CVLANG\cvlangen \entrue\fi
+
+% \trad{texte français}{english text} : affiche le texte de la langue choisie
+\newcommand{\trad}[2]{\ifen #2\else #1\fi}
+
+%------------PACKAGES----------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{verbatim}
+\usepackage{titlesec}
+\usepackage{color}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{latexsym}
+\usepackage{marvosym}
+\usepackage[empty]{fullpage}
+\usepackage[hidelinks]{hyperref}
+\usepackage[normalem]{ulem}
+\ifen
+  \usepackage[english]{babel}
+\else
+  \usepackage[french]{babel}
+  \frenchbsetup{StandardLists=true} % évite le conflit babel-french / enumitem
+\fi
+%-----------------------------------------
+
+\input glyphtounicode
+\pdfgentounicode=1 % PDF lisible par les ATS
+
+\hypersetup{pdfauthor={Baptiste Chachura}, pdftitle={\trad{CV}{Resume} -- Baptiste Chachura}}
+
+%----------FONT OPTIONS-------------------
+\usepackage[default]{sourcesanspro}
+\urlstyle{same}
+%-----------------------------------------
+
+
+%----------MARGIN OPTIONS-----------------
+\pagestyle{fancy}
+\fancyhf{}
+
+\renewcommand{\headrulewidth}{0in}
+\renewcommand{\footrulewidth}{0in}
+
+\setlength{\tabcolsep}{0in}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\topmargin}{-0.5in}
+
+\addtolength{\textwidth}{1.0in}
+\addtolength{\textheight}{1.0in}
+
+\raggedbottom{}
+\raggedright{}
+%------------------------------------------
+
+
+%--------SECTIONING COMMANDS---------
+\titleformat{\section}
+  {\scshape\large}{}
+    {0em}{\color{blue}}[\color{black}\titlerule\vspace{0pt}]
+%-------------------------------------
+
+
+%--------ESPACEMENTS (pour tenir sur 1 page)----------------
+% Si le CV déborde : réduire ces valeurs ; s'il reste de la place : les augmenter.
+\setlist[itemize]{itemsep=1.5pt, topsep=2pt, parsep=0pt, partopsep=0pt}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+
+%--------REDEFINITIONS----------------
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand{\ULdepth}{2pt}
+%-------------------------------------
+
+
+%--------CUSTOM COMMANDS--------------
+% \todo{...} : affiche en rouge ce qui reste à compléter
+\newcommand{\todo}[1]{\textcolor{red}{#1}}
+
+\newcommand{\resumeItem}[1]{
+  \item\small{#1}
+}
+
+\newcommand{\resumeItemListStart}{\begin{itemize}[rightmargin=0.11in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+
+% Ligne "Libellé : valeur". Le ":" est poussé à droite de la 1re colonne
+% (\hfill) : tous les ":" sont alignés, sans colonne intermédiaire
+% (la colonne de 2 % de large faisait passer le ":" à la ligne en français).
+\newcommand{\resumeSectionType}[2]{
+  \item\begin{tabular*}{0.96\textwidth}[t]{p{0.16\linewidth}@{\hspace{0.8em}}p{0.80\linewidth}}
+    \textbf{#1}\hfill\string: & #2
+  \end{tabular*}\vspace{-2pt}
+}
+
+\newcommand{\resumeTrioHeading}[3]{
+  \item\small{
+    \begin{tabular*}{0.96\textwidth}[t]{
+      l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}r
+    }
+      \textbf{#1} & \textit{#2} & #3
+    \end{tabular*}
+  }
+}
+
+\newcommand{\resumeQuadHeading}[4]{
+  \item
+  \begin{tabular*}{0.96\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small#3} & \textit{\small #4} \\
+  \end{tabular*}
+}
+
+\newcommand{\resumeQuadHeadingChild}[2]{
+  \item
+  \begin{tabular*}{0.96\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{\small#1} & {\small#2} \\
+  \end{tabular*}
+}
+
+\newcommand{\resumeHeadingListStart}{
+  \begin{itemize}[leftmargin=0.15in, label={}]
+}
+\newcommand{\resumeHeadingListEnd}{\end{itemize}}
+%-------------------------------------------

@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use crate::components::banner::Banner;
 use crate::components::file_tree::FileTree;
 use crate::components::popover::PopoverContent;
 use crate::components::popover::PopoverTrigger;
@@ -33,6 +34,14 @@ pub fn Navbar() -> Element {
     let mut open = use_signal(|| false);
     let mut mobile_open = use_signal(|| false);
     let mut vault_open = use_signal(|| false);
+    let mut banner_dismissed = use_signal(|| false);
+
+    // Reset dismissed state when language is French so it shows up again if switched back to English
+    use_effect(move || {
+        if lang() == Language::Fr {
+            banner_dismissed.set(false);
+        }
+    });
 
     // Auto-close mobile drawers when route changes
     let route_str = current_route.to_string();
@@ -251,36 +260,63 @@ pub fn Navbar() -> Element {
 
             // Main Content Area with Conditional FileTree Sidebar for Notes
             if is_notes_route {
-                div { class: "main-wrapper notes-layout",
-                    // Mobile trigger button to toggle the vault explorer
-                    div { class: "mobile-vault-bar",
-                        button {
-                            class: "mobile-vault-toggle-btn",
-                            onclick: move |_| vault_open.toggle(),
-                            span { class: "mobile-vault-toggle-left",
-                                span { "📂" }
-                                span { {tr(l, "Explorateur du Vault", "Vault Explorer")} }
+                div { class: "main-wrapper",
+                    if lang() == Language::En && !banner_dismissed() {
+                        Banner {
+                            on_close: move |_| banner_dismissed.set(true),
+                            div { class: "app-banner-icon",
+                                svg {
+                                    width: "20",
+                                    height: "20",
+                                    view_box: "0 0 24 24",
+                                    fill: "none",
+                                    stroke: "currentColor",
+                                    stroke_width: "2",
+                                    stroke_linecap: "round",
+                                    stroke_linejoin: "round",
+                                    circle { cx: "12", cy: "12", r: "10" }
+                                    line { x1: "12", y1: "8", x2: "12", y2: "12" }
+                                    line { x1: "12", y1: "16", x2: "12.01", y2: "16" }
+                                }
                             }
-                            span { class: "mobile-vault-chevron", if vault_open() { "▲" } else { "▼" } }
+                            p { class: "app-banner-text",
+                                strong { "Notice:" }
+                                " The notes in this Obsidian vault are intentionally published in French only."
+                            }
                         }
                     }
 
-                    // Backdrop overlay on mobile that masks note content when open
-                    if vault_open() {
+                    div { class: "notes-layout",
+                        // Mobile trigger button to toggle the vault explorer
+                        div { class: "mobile-vault-bar",
+                            button {
+                                class: "mobile-vault-toggle-btn",
+                                onclick: move |_| vault_open.toggle(),
+                                span { class: "mobile-vault-toggle-left",
+                                    span { "📂" }
+                                    span { {tr(l, "Explorateur du Vault", "Vault Explorer")} }
+                                }
+                                span { class: "mobile-vault-chevron", if vault_open() { "▲" } else { "▼" } }
+                            }
+                        }
+
+                        // Backdrop overlay on mobile that masks note content when open
+                        if vault_open() {
+                            div {
+                                class: "vault-drawer-backdrop",
+                                onclick: move |_| vault_open.set(false),
+                            }
+                        }
+
+                        // FileTree container: drawer on mobile, sticky sidebar on desktop
                         div {
-                            class: "vault-drawer-backdrop",
-                            onclick: move |_| vault_open.set(false),
+                            class: if vault_open() { "file-tree-container open" } else { "file-tree-container" },
+                            FileTree { notes }
                         }
-                    }
 
-                    // FileTree container: drawer on mobile, sticky sidebar on desktop
-                    div {
-                        class: if vault_open() { "file-tree-container open" } else { "file-tree-container" },
-                        FileTree { notes }
-                    }
-
-                    main { class: "main-content-card",
-                        Outlet::<Route> {}
+                        main { class: "main-content-card",
+                            Outlet::<Route> {}
+                        }
                     }
                 }
             } else {
