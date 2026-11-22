@@ -11,3 +11,4 @@ pub mod obsidian_note;
 pub mod scroll_area;
 pub mod project_card;
 pub mod project_view;
+pub mod graph_view;

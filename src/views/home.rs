@@ -1,6 +1,7 @@
 use dioxus::prelude::*;
 use crate::i18n::{tr, Language};
 use crate::views::projects::all_projects;
+use crate::components::graph_view::ObsidianGraphView;
 use crate::Route;
 
 #[component]
@@ -192,6 +193,24 @@ pub fn Home() -> Element {
                         }
                     }
                 }
+            }
+
+            // Obsidian Knowledge Graph View
+            section {
+                div { class: "section-header",
+                    div {
+                        div { class: "section-eyebrow", {tr(l, "Cartographie Interactive", "Interactive Mapping")} }
+                        h2 { class: "section-title", {tr(l, "Graphe de Connaissances Obsidian", "Obsidian Knowledge Graph")} }
+                    }
+                    p { class: "section-desc",
+                        {tr(
+                            l,
+                            "Explorez les connexions entre les concepts et notes (zoomez, glissez les nœuds ou cliquez pour ouvrir une note).",
+                            "Explore real-time connections between concepts and notes (drag nodes, zoom, or click to open a note).",
+                        )}
+                    }
+                }
+                ObsidianGraphView {}
             }
 
             // Featured Projects Section
