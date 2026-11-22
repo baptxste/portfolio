@@ -28,109 +28,95 @@ pub fn CvPage() -> Element {
 
     rsx! {
         div { class: "cv-container",
-            // Header Bar & Download Action
-            header { class: "cv-header-card",
-                div { class: "cv-header-title",
-                    div { class: "hero-badge",
-                        {tr(l, "Curriculum Vitae", "Curriculum Vitae")}
-                    }
-                    h1 { "Baptiste Chachura" }
-                    p { {tr(l, "Visualisateur & Téléchargement du CV", "Resume Viewer & Download")} }
-                }
-
-                div { class: "cv-header-actions",
-                    button {
-                        class: "sb-pill-outline",
-                        onclick: move |_| show_pdf_embed.set(!show_pdf_embed()),
-                        if show_pdf_embed() {
-                            {tr(l, "Masquer le lecteur PDF", "Hide PDF Reader")}
-                        } else {
-                            {tr(l, "Afficher le lecteur PDF", "Show PDF Reader")}
-                        }
-                    }
-
-                    a {
-                        href: "{cv_url}",
-                        download: cv_filename,
-                        target: "_blank",
-                        class: "sb-pill-green",
-                        style: "display: inline-flex; align-items: center; gap: 0.5rem;",
-                        svg {
-                            width: "16",
-                            height: "16",
-                            fill: "none",
-                            stroke: "currentColor",
-                            view_box: "0 0 24 24",
-                            path {
-                                stroke_linecap: "round",
-                                stroke_linejoin: "round",
-                                stroke_width: "2",
-                                d: "M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                            }
-                        }
-                        {tr(l, "Télécharger le PDF", "Download PDF")}
-                    }
-                }
-            }
-
-            // PDF Viewer Container (conservé dans le DOM avec display: none pour éviter le bug de rechargement du plugin PDF navigateur)
-            div {
-                class: "cv-pdf-embed-card",
-                style: if show_pdf_embed() { "" } else { "display: none;" },
-
-                div { class: "pdf-header",
-                    span { {tr(l, "Aperçu du CV (PDF)", "Resume Preview (PDF)")} }
-                    a {
-                        href: "{cv_url}",
-                        target: "_blank",
-                        style: "color: var(--text-link); font-weight: 600;",
-                        {tr(l, "Ouvrir dans un nouvel onglet ↗", "Open in new tab ↗")}
-                    }
-                }
-                object {
-                    data: "{cv_url}",
-                    r#type: "application/pdf",
-                    class: "pdf-object",
-                    div { style: "text-align: center; padding: 5rem 1rem;",
-                        p { style: "color: var(--text-soft); font-size: 0.875rem; margin-bottom: 1rem;",
-                            {tr(l, "Votre navigateur ne peut pas afficher directement ce PDF.", "Your browser cannot display this PDF directly.")}
-                        }
-                        a {
-                            href: "{cv_url}",
-                            download: cv_filename,
-                            class: "sb-pill-green",
-                            style: "padding: 0.625rem 1.25rem; display: inline-block;",
-                            {tr(l, "Télécharger le PDF", "Download PDF")}
-                        }
-                    }
-                }
-            }
-
-            // Web Structured CV Presentation
+            // Structured CV Presentation
             div { class: "cv-body-card",
-                // Profile & Info Header
+                // Profile & Info Header (avec actions et contact)
                 div { class: "cv-profile-section",
                     div { class: "cv-profile-info",
-                        h2 { "Baptiste Chachura" }
+                        div { class: "hero-badge", style: "margin-bottom: 0.6rem; display: inline-block;",
+                            {tr(l, "Curriculum Vitae", "Curriculum Vitae")}
+                        }
+                        h1 { style: "font-size: 2rem; font-weight: 700; color: var(--text-heading); margin: 0 0 0.5rem 0;",
+                            "Baptiste Chachura"
+                        }
                         p { class: "cv-profile-role",
-                            {tr(l, "Étudiant & Développeur Software / Web", "Student & Software / Web Developer")}
+                            {tr(l, "Ingénieur IA & Machine Learning", "AI & Machine Learning Engineer")}
                         }
                         p { class: "cv-profile-desc",
                             {tr(l, "Passionné par l'architecture logicielle, le développement en Rust, les technologies web modernes et la modélisation mathématique.", "Passionate about software architecture, Rust development, modern web technologies, and mathematical modeling.")}
                         }
+
+                        div { class: "cv-header-actions", style: "margin-top: 1.25rem;",
+                            button {
+                                class: "sb-pill-outline",
+                                onclick: move |_| show_pdf_embed.set(!show_pdf_embed()),
+                                if show_pdf_embed() {
+                                    {tr(l, "Masquer le lecteur PDF", "Hide PDF Reader")}
+                                } else {
+                                    {tr(l, "Afficher le lecteur PDF", "Show PDF Reader")}
+                                }
+                            }
+
+                            a {
+                                href: "{cv_url}",
+                                download: cv_filename,
+                                target: "_blank",
+                                class: "sb-pill-green",
+                                style: "display: inline-flex; align-items: center; gap: 0.5rem;",
+                                svg {
+                                    width: "16",
+                                    height: "16",
+                                    fill: "none",
+                                    stroke: "currentColor",
+                                    view_box: "0 0 24 24",
+                                    path {
+                                        stroke_linecap: "round",
+                                        stroke_linejoin: "round",
+                                        stroke_width: "2",
+                                        d: "M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                                    }
+                                }
+                                {tr(l, "Télécharger le PDF", "Download PDF")}
+                            }
+                        }
                     }
+
                     div { class: "cv-contact-box",
                         div { class: "contact-row",
                             span { class: "contact-label", "EMAIL:" }
                             a { href: "mailto:baptiste.chachura@gmail.com", style: "color: var(--text-link); font-weight: 600;", "baptiste.chachura@gmail.com" }
                         }
                         div { class: "contact-row",
-                            span { class: "contact-label", {tr(l, "LOCALISATION:", "LOCATION:")} }
-                            span { "France" }
+                            span { class: "contact-label", "GITHUB:" }
+                            a { href: "https://github.com/baptxste", target: "_blank", style: "color: var(--text-link); font-weight: 600;", "github.com/baptxste" }
+                        }
+                        div { class: "contact-row",
+                            span { class: "contact-label", "PORTFOLIO:" }
+                            a { href: "https://baptxste.github.io/portfolio/", target: "_blank", style: "color: var(--text-link); font-weight: 600;", "baptxste.github.io" }
                         }
                         div { class: "contact-row",
                             span { class: "contact-label", "STATUT:" }
-                            span { style: "color: var(--text-link); font-weight: 700;", "Disponible" }
+                            span { style: "color: var(--text-link); font-weight: 700;", {tr(l, "Disponible", "Available")} }
+                        }
+                    }
+                }
+
+                // Lecteur PDF (affiché sous le profil lorsqu'activé)
+                if show_pdf_embed() {
+                    div { class: "cv-pdf-embed-card",
+                        div { class: "pdf-header",
+                            span { {tr(l, "Aperçu du CV (PDF)", "Resume Preview (PDF)")} }
+                            a {
+                                href: "{cv_url}",
+                                target: "_blank",
+                                style: "color: var(--text-link); font-weight: 600;",
+                                {tr(l, "Ouvrir dans un nouvel onglet ↗", "Open in new tab ↗")}
+                            }
+                        }
+                        iframe {
+                            src: "{cv_url}#view=FitH",
+                            class: "pdf-object",
+                            title: "CV Baptiste Chachura",
                         }
                     }
                 }
@@ -223,7 +209,7 @@ pub fn CvPage() -> Element {
                         entries: vec![
                             TimelineEntry {
                                 date: Some("2024 — 2025"),
-                                title_fr: "Master IAAA (Intelligence Artificielle)",
+                                title_fr: "Master IAAA (Intelligence Artificielle et Apprentissage Automatique)",
                                 title_en: "Master's in AI & Machine Learning (IAAA)",
                                 subtitle_fr: "Aix-Marseille Université, Marseille",
                                 subtitle_en: "Aix-Marseille University, Marseille (France)",

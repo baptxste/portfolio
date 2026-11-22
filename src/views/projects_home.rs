@@ -1,18 +1,7 @@
 use dioxus::prelude::*;
 use crate::i18n::{tr, Language};
 use crate::components::project_card::ProjectCard;
-use crate::views::projects::{
-    reproduction_study, portfolio_website, neural_network, dimensionality_reduction,
-};
-
-fn all_projects() -> Vec<crate::components::project_view::ProjectItem> {
-    vec![
-        reproduction_study::project_data(),
-        portfolio_website::project_data(),
-        neural_network::project_data(),
-        dimensionality_reduction::project_data(),
-    ]
-}
+use crate::views::projects::all_projects;
 
 #[component]
 pub fn ProjectsHome() -> Element {
