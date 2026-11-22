@@ -21,7 +21,7 @@ fn cv_from_lang(l: Language) -> String {
 pub fn CvPage() -> Element {
     let lang: Signal<Language> = use_context();
     let l = lang();
-    let mut show_pdf_embed = use_signal(|| true);
+    let mut show_pdf_embed = use_signal(|| false);
 
     let cv_url = cv_from_lang(l);
     let cv_filename = "CV-Baptiste-Chachura.pdf";
