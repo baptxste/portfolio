@@ -14,13 +14,14 @@
   flex-direction: column;
 }
 
+/* ── Top bar ────────────────────────────────────────────────────────────── */
 .graph-top-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 1rem 1.25rem;
+  padding: 0.75rem 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
 }
@@ -28,8 +29,8 @@
 .graph-stats {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  font-size: 0.8125rem;
+  gap: 0.6rem;
+  font-size: 0.75rem;
   color: var(--text-soft);
   font-family: 'JetBrains Mono', monospace;
 }
@@ -37,19 +38,38 @@
 .graph-stat-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.55rem;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
   background-color: var(--bg-card);
-  border-radius: 6px;
+  border-radius: 999px;
   border: 1px solid var(--border-subtle);
   font-weight: 600;
   color: var(--text-heading);
 }
 
+.graph-stat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--starbucks-green);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.graph-stat-line {
+  display: inline-block;
+  width: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--text-soft);
+  flex-shrink: 0;
+}
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
 .graph-controls {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .graph-search-box {
@@ -59,41 +79,52 @@
 }
 
 .graph-search-input {
-  padding: 0.35rem 0.75rem;
+  padding: 0.3rem 0.7rem;
   font-size: 0.75rem;
   border-radius: 9999px;
   border: 1px solid var(--border-strong);
   background-color: var(--bg-card);
   color: var(--text-main);
   outline: none;
-  width: 130px;
+  width: 110px;
   transition: width 0.2s ease, border-color 0.2s ease;
 }
-
 @media (min-width: 640px) {
-  .graph-search-input {
-    width: 180px;
-  }
+  .graph-search-input { width: 160px; }
 }
-
 .graph-search-input:focus {
   border-color: var(--starbucks-green);
-  width: 220px;
+  width: 200px;
 }
 
+/* Base button */
 .graph-control-btn {
-  width: 32px;
-  height: 32px;
+  height: 30px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.3rem;
   border-radius: 8px;
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-card);
-  color: var(--text-main);
+  color: var(--text-soft);
   cursor: pointer;
-  font-size: 0.875rem;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+}
+
+/* Carré pour +/−/⏸ */
+.graph-control-btn--icon {
+  width: 30px;
+  font-size: 0.9375rem;
+}
+
+/* Pill pour "centrer" et "tags" */
+.graph-control-btn--wide {
+  padding: 0 0.65rem;
+  min-width: 72px;
 }
 
 .graph-control-btn:hover {
@@ -101,11 +132,22 @@
   border-color: var(--starbucks-green);
   color: var(--text-heading);
 }
-
 .graph-control-btn:active {
   transform: scale(0.95);
 }
 
+/* Bouton actif (data-active="true") */
+.graph-control-btn[data-active="true"] {
+  background-color: var(--starbucks-green);
+  color: #ffffff;
+  border-color: var(--starbucks-green);
+}
+.graph-control-btn[data-active="true"]:hover {
+  background-color: var(--house-green, #1e3932);
+  border-color: var(--house-green, #1e3932);
+}
+
+/* ── Canvas ─────────────────────────────────────────────────────────────── */
 .graph-viewport-container {
   position: relative;
   width: 100%;
@@ -115,13 +157,9 @@
   user-select: none;
   touch-action: none;
 }
-
 @media (max-width: 640px) {
-  .graph-viewport-container {
-    height: 380px;
-  }
+  .graph-viewport-container { height: 360px; }
 }
-
 .graph-viewport-container:active {
   cursor: grabbing;
 }
@@ -132,116 +170,100 @@
   display: block;
 }
 
-/* Floating interactive tooltip */
+/* ── Tooltip ────────────────────────────────────────────────────────────── */
 .graph-tooltip {
   position: absolute;
   pointer-events: none;
   z-index: 20;
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 0.85rem;
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
   font-size: 0.8125rem;
-  max-width: 260px;
-  transition: opacity 0.15s ease;
+  max-width: 240px;
   display: none;
 }
-
 .graph-tooltip.visible {
   display: block;
 }
-
 .graph-tooltip-title {
   font-weight: 700;
   color: var(--text-heading);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
   font-size: 0.875rem;
 }
-
-.graph-tooltip-meta {
+.graph-tooltip-tags {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.35rem;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.3rem;
 }
-
-.graph-tooltip-badge {
-  font-size: 0.6875rem;
+.graph-tooltip-tag {
+  font-size: 0.6rem;
   font-weight: 600;
-  padding: 0.15rem 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 0.1rem 0.35rem;
   border-radius: 4px;
-  color: #ffffff;
+  background-color: var(--bg-pill-light);
+  color: var(--starbucks-green);
+  border: 1px solid var(--border-subtle);
 }
-
+.graph-tooltip-meta {
+  margin-bottom: 0.2rem;
+}
 .graph-tooltip-action {
   font-size: 0.6875rem;
   color: var(--text-link);
   font-weight: 600;
-  margin-top: 0.25rem;
 }
 
-/* Bottom Legend Bar */
+/* ── Légende tags ───────────────────────────────────────────────────────── */
 .graph-legend-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.85rem 1.25rem;
-  padding: 0.75rem 1rem;
+  gap: 0.5rem 0.9rem;
+  padding: 0.6rem 1rem;
   border-top: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-soft);
 }
 
 .graph-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   cursor: pointer;
-  padding: 0.2rem 0.4rem;
-  border-radius: 4px;
-  transition: background-color 0.15s ease;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: none;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
-
 .graph-legend-item:hover {
   background-color: var(--bg-pill-light);
+  border-color: var(--border-subtle);
   color: var(--text-heading);
+}
+
+/* Filtre actif */
+.graph-legend-item[data-active="true"] {
+  background-color: var(--bg-pill-light);
+  border-color: var(--starbucks-green);
+  color: var(--text-heading);
+  font-weight: 700;
 }
 
 .graph-legend-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   display: inline-block;
   flex-shrink: 0;
-}
-
-/* Légende — état actif (filtre tag sélectionné) */
-.graph-legend-item.active {
-  background-color: var(--bg-pill-light);
-  color: var(--text-heading);
-  outline: 1.5px solid var(--starbucks-green);
-  outline-offset: 1px;
-  font-weight: 600;
-}
-
-/* Tooltip — pills de tags */
-.graph-tooltip-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  margin-bottom: 0.35rem;
-}
-
-.graph-tooltip-tag {
-  font-size: 0.6rem;
-  font-weight: 600;
-  font-family: 'JetBrains Mono', monospace;
-  padding: 0.1rem 0.4rem;
-  border-radius: 4px;
-  background-color: var(--bg-pill-light);
-  color: var(--starbucks-green);
-  border: 1px solid var(--border-subtle);
 }
