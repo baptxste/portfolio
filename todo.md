@@ -2,7 +2,7 @@
 - [] makefile (clean, rebuild images, ...)
 - [] update github workflow pour rebuild les images
 - [] trier les notes par ordre alphabetique
-- [] Visualiseur de graph comme obsidian
+- [x] Visualiseur de graph comme obsidian
 - [x] gérer le cas ou on a un lien interne mort dans une note ca doit renvoyer vers 404 (cf note pca)
 - [x] améliorer parsing des liens externes pour qu'ils ne soient pas forcement inline si ils sont sur des lignes différentes dans la note.
 - [x] améliorer la gestion des tableau markdown 
@@ -10,3 +10,4 @@
 - [x] fair le cv en latext 
 - [] automatiser le build du cv  dans la CI
 - [x] faire un sommaire cliquable en haut de note pour scrolle directement à la partie de la note
+- ameliorer graph, pb zoom iphone, tags trop coloré, pb de liens enrte des notes qui ne devraient pas
