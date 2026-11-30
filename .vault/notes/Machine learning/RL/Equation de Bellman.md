@@ -1,5 +1,5 @@
 ---
-title: Equation de Bellaman
+title: Equation de Bellman
 tags:
   - RL
   - Bellman

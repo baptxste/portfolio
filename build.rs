@@ -26,6 +26,105 @@ struct FrontMatter {
     publish: Option<bool>,
 }
 
+/// Converts LaTeX math expressions into clean readable text for titles and headings
+/// (e.g. `\epsilon` -> `ε`, `\alpha` -> `α`, `\leq` -> `≤`, etc.).
+fn math_to_clean_text(math: &str) -> String {
+    let mut s = math.trim().trim_matches('$').trim().to_string();
+
+    // LaTeX formatting commands with arguments like \text{...}, \mathrm{...}, \mathbf{...}
+    let cmd_re = Regex::new(r"\\(?:text|mathrm|mathbf|mathit|mathsf|mathtt)\{([^}]*)\}").unwrap();
+    s = cmd_re.replace_all(&s, "$1").to_string();
+
+    // Common Greek letters and math symbols
+    let replacements = [
+        (r"\alpha", "α"),
+        (r"\beta", "β"),
+        (r"\gamma", "γ"),
+        (r"\Gamma", "Γ"),
+        (r"\delta", "δ"),
+        (r"\Delta", "Δ"),
+        (r"\epsilon", "ε"),
+        (r"\varepsilon", "ε"),
+        (r"\zeta", "ζ"),
+        (r"\eta", "η"),
+        (r"\theta", "θ"),
+        (r"\vartheta", "ϑ"),
+        (r"\Theta", "Θ"),
+        (r"\iota", "ι"),
+        (r"\kappa", "κ"),
+        (r"\lambda", "λ"),
+        (r"\Lambda", "Λ"),
+        (r"\mu", "μ"),
+        (r"\nu", "ν"),
+        (r"\xi", "ξ"),
+        (r"\Xi", "Ξ"),
+        (r"\pi", "π"),
+        (r"\Pi", "Π"),
+        (r"\rho", "ρ"),
+        (r"\varrho", "ϱ"),
+        (r"\sigma", "σ"),
+        (r"\Sigma", "Σ"),
+        (r"\tau", "τ"),
+        (r"\upsilon", "υ"),
+        (r"\Upsilon", "Υ"),
+        (r"\phi", "φ"),
+        (r"\varphi", "ϕ"),
+        (r"\Phi", "Φ"),
+        (r"\chi", "χ"),
+        (r"\psi", "ψ"),
+        (r"\Psi", "Ψ"),
+        (r"\omega", "ω"),
+        (r"\Omega", "Ω"),
+        (r"\leq", "≤"),
+        (r"\le", "≤"),
+        (r"\geq", "≥"),
+        (r"\ge", "≥"),
+        (r"\neq", "≠"),
+        (r"\ne", "≠"),
+        (r"\approx", "≈"),
+        (r"\times", "×"),
+        (r"\cdot", "·"),
+        (r"\pm", "±"),
+        (r"\mp", "∓"),
+        (r"\to", "→"),
+        (r"\rightarrow", "→"),
+        (r"\leftarrow", "←"),
+        (r"\infty", "∞"),
+        (r"\in", "∈"),
+        (r"\notin", "∉"),
+        (r"\subset", "⊂"),
+        (r"\subseteq", "⊆"),
+        (r"\forall", "∀"),
+        (r"\exists", "∃"),
+        (r"\nabla", "∇"),
+        (r"\partial", "∂"),
+    ];
+
+    for (cmd, repl) in replacements {
+        let pattern = format!(r"{}(?![a-zA-Z])", regex::escape(cmd));
+        if let Ok(re) = Regex::new(&pattern) {
+            s = re.replace_all(&s, repl).to_string();
+        }
+    }
+
+    // Strip remaining braces and unnecessary backslashes
+    s = s.replace('{', "").replace('}', "");
+    let bs_re = Regex::new(r"\\([a-zA-Z]+)").unwrap();
+    s = bs_re.replace_all(&s, "$1").to_string();
+    s = s.replace('\\', "");
+
+    s.trim().to_string()
+}
+
+/// Cleans any `$math$` blocks or LaTeX symbols within a title into normal plain text.
+fn clean_math_in_title(input: &str) -> String {
+    let math_re = Regex::new(r"\$([^\$]+)\$").unwrap();
+    let cleaned = math_re.replace_all(input, |caps: &regex::Captures| {
+        math_to_clean_text(&caps[1])
+    });
+    math_to_clean_text(&cleaned)
+}
+
 /// Renders Obsidian callouts (`> [!type] Title`) into HTML `<div>` blocks.
 ///
 /// Unlike a simple `Regex::replace_all` on the header line alone, this function tracks
@@ -320,7 +419,7 @@ fn main() {
     let mut stem_to_slug: HashMap<String, String> = HashMap::new();
 
     for (stem, slug, fm, _, _, _) in &raw_notes {
-        let title = fm.title.clone().unwrap_or_else(|| stem.clone());
+        let title = clean_math_in_title(&fm.title.clone().unwrap_or_else(|| stem.clone()));
         slug_to_title.insert(slug.clone(), title);
         stem_to_slug.insert(stem.to_lowercase(), slug.clone());
     }
@@ -350,7 +449,7 @@ fn main() {
     let mut notes_map: HashMap<String, NoteMetaData> = HashMap::new();
 
     for (stem, slug, fm, body, relative_path, folder) in raw_notes {
-        let title = fm.title.unwrap_or(stem);
+        let title = clean_math_in_title(&fm.title.unwrap_or(stem));
 
         let mut tags = fm.tags.unwrap_or_default();
         for cap in tag_regex.captures_iter(&body) {
@@ -424,7 +523,7 @@ fn main() {
                 }
                 pulldown_cmark::Event::End(pulldown_cmark::TagEnd::Heading(_)) => {
                     if let Some(level) = in_heading.take() {
-                        let raw_title = heading_text_accumulator.trim().to_string();
+                        let raw_title = clean_math_in_title(heading_text_accumulator.trim());
                         let base_id = slug::slugify(&raw_title);
                         let base_id = if base_id.is_empty() { "section".to_string() } else { base_id };
                         
@@ -497,6 +596,15 @@ fn main() {
                     heading_text_accumulator.push_str(&text);
                 }
                 pulldown_cmark::Event::Code(text) if in_heading.is_some() => {
+                    heading_text_accumulator.push_str(&text);
+                }
+                pulldown_cmark::Event::InlineMath(text) if in_heading.is_some() => {
+                    heading_text_accumulator.push_str(&math_to_clean_text(&text));
+                }
+                pulldown_cmark::Event::DisplayMath(text) if in_heading.is_some() => {
+                    heading_text_accumulator.push_str(&math_to_clean_text(&text));
+                }
+                pulldown_cmark::Event::Html(text) | pulldown_cmark::Event::InlineHtml(text) if in_heading.is_some() => {
                     heading_text_accumulator.push_str(&text);
                 }
                 // Tables wrapped in responsive overflow container:
