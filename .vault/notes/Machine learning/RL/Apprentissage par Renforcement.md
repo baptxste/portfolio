@@ -62,8 +62,8 @@ Le problème est modélisé par un **Processus de Décision Markovien** $(\mathc
 | Exemples                           | SARSA, A2C, PPO                                        | Q-learning, DQN, DDPG, TD3, SAC                                                            |
 
 **Exemple avec SARSA et Q-learning** : dans les deux cas, l'agent explore en jouant par exemple avec une politique ε-greedy.
-- SARSA met à jour $Q$ avec l'action $a'$ réellement choisie ensuite, donc il évalue la politique qu'il suit, exploration comprise (cible : $r + \gamma Q(s', a')$).
-- Q-learning met à jour $Q$ avec la meilleure action possible, quelle que soit celle réellement jouée, donc il apprend la politique optimale (purement gloutonne) tout en explorant avec une autre (cible : $r + \gamma \max_{a'} Q(s', a')$).
+- [[SARSA]] met à jour $Q$ avec l'action $a'$ réellement choisie ensuite, donc il évalue la politique qu'il suit, exploration comprise (cible : $r + \gamma Q(s', a')$).
+- [[Q-learning]] met à jour $Q$ avec la meilleure action possible, quelle que soit celle réellement jouée, donc il apprend la politique optimale (purement gloutonne) tout en explorant avec une autre (cible : $r + \gamma \max_{a'} Q(s', a')$).
 
 **Pourquoi c'est important** :
 - L'off-policy permet de **réutiliser** les données passées (replay buffer) ou d'apprendre à partir de données déjà existantes, ce qui est précieux quand l'interaction avec l'environnement coûte cher.
