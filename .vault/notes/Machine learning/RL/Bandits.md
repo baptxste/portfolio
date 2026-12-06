@@ -63,16 +63,13 @@ On tire le meilleur bras (celui avec le $Q(a)$ le plus élevé) avec une probabi
 ## UCB - Upper Confidence Bound
 
 $$ a_t = \arg\max_a \left[ Q(a) + c\sqrt{\frac{\ln t}{N(a)}} \right] $$
-
 - $t$ est le nombre de tours.
 - $c$ est le facteur d'exploration : plus il est grand, plus l'agent explore.
 - $Q(a)$ est le terme d'exploitation, et $c\sqrt{\frac{\ln t}{N(a)}}$ est le bonus d'incertitude (terme d'exploration).
-
 L'idée est l'optimisme face à l'incertitude : on joue le bras dont la valeur **plausible maximale** est la plus haute.
 - Plus un bras est joué ($N(a)$ grand), plus son bonus diminue : on est de plus en plus sûr de sa valeur.
 - Plus le temps passe sans qu'on joue un bras, plus son bonus augmente (via $\ln t$), donc il finit par être rejoué.
 - Un bras jamais joué ($N(a) = 0$) a un bonus infini : chaque bras est donc essayé au moins une fois.
-
 Contrairement à $\epsilon$-greedy, l'exploration est dirigée vers les bras incertains et diminue naturellement avec le temps. Le regret est logarithmique.
 
 ## Thompson Sampling
@@ -121,7 +118,7 @@ Variante du bandit où l'agent **observe un contexte $x_t$ avant de choisir** so
 
 Le contexte est une sorte d'état, mais **l'action ne l'influence pas** : le contexte suivant est tiré indépendamment. C'est ce qui le distingue du RL complet.
 
-||Avant l'action|Après l'action|L'action influence le futur ?|
+| |Avant l'action|Après l'action|L'action influence le futur ?|
 |---|---|---|---|
 |Bandit classique|rien|récompense du bras joué|Non|
 |Bandit contextuel|contexte $x$|récompense du bras joué|Non|

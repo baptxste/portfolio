@@ -49,3 +49,6 @@ publish: true
 # Env 
 
 - [dotenv-linter](https://github.com/dotenv-linter/dotenv-linter) permet d'assurer la cohérence entre .env.dist et .env 
+
+# Infra
+- [open tofu](https://opentofu.org/) infra as code, fork open source de terraform
