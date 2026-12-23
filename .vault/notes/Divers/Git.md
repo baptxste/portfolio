@@ -169,3 +169,8 @@ Lister si un fichier ou un dossier est suivi par Git:
 ```bash
 git ls-files /chemin/du/dossier ou du fichier # renvoie les fichiers suivis ou rien
 ```
+
+# Migration sha-256
+
+Depuis git 2.3 il est possible d'utiliser des dépôts sha-256 plutôt que sha-1 (amélioration de la sécurité). 
+Actuellement peu de support pour ces versions.
